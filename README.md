@@ -90,7 +90,7 @@ Measured on one RTX 4070 SUPER with 12 GB VRAM. Training figures are steady comp
 | **Qwen4-35B-A3B mixed MoE** | **422 tokens/s** — 6 × 1536 tokens per step (9,216 tokens), **21.82 s/step** average across steps 267–273 | **37.17 tokens/s** for 384 generated tokens from a 52-token prompt; **23.31 tokens/s** for 181 generated tokens with a 3,722-token prompt |
 | **Qwen3.8-27B joint2 dense** | **289.57 tokens/s** — 3 × 512 tokens per step (1,536 tokens), **≈5.30 s/step** in the latest stable window | **≈31 tokens/s** sustained generation |
 
-The Qwen4 run uses resident experts with live training/inference handoff. The Qwen3.8 run uses the Lab's 2.25-bit vector-coded FFN with NF4 attention and vocabulary weights.
+The Qwen4 run uses resident experts with live training/inference handoff.
 
 ## Design directions
 
