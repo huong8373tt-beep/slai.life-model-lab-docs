@@ -81,6 +81,17 @@ selected experience
 - **Homegrown-model work:** smaller self-built models, code and corpus training, and experiments with model structures and training strategies.
 - **Long-run operation:** training profiles, queues, metrics, checkpoints, safe stopping, resume, and evaluation loops.
 
+## Measured speed snapshots
+
+Measured on one RTX 4070 SUPER with 12 GB VRAM. Training figures are steady completed training steps; live figures are generated-token throughput from recorded model replies.
+
+| Model | Training | Live generation |
+|---|---:|---:|
+| **Qwen4-35B-A3B mixed MoE** | **422 tokens/s** — 6 × 1536 tokens per step (9,216 tokens), **21.82 s/step** average across steps 267–273 | **37.17 tokens/s** for 384 generated tokens from a 52-token prompt; **23.31 tokens/s** for 181 generated tokens with a 3,722-token prompt |
+| **Qwen3.8-27B joint2 dense** | **159 tokens/s** — 3 × 512 tokens per step (1,536 tokens), **9.65 s/step** average across steps 582–588 | **25.60 tokens/s** for 384 generated tokens from a 41-token prompt; **10.36 tokens/s** for 81 generated tokens with a 3,711-token prompt |
+
+The Qwen4 run uses resident experts with live training/inference handoff. The Qwen3.8 run uses the Lab's 2.25-bit vector-coded FFN with NF4 attention and vocabulary weights.
+
 ## Design directions
 
 ### A longer model lifecycle
