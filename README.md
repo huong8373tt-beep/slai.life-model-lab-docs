@@ -87,7 +87,7 @@ Measured on one RTX 4070 SUPER with 12 GB VRAM. Training figures are steady comp
 
 | Model | Training | Live generation |
 |---|---:|---:|
-| **Qwen4-35B-A3B mixed MoE** | **500+ tokens/s** — recent formal run reached **506.24 tokens/s** with 8,192 tokens per step | **70–80 tokens/s** in the short-context live path |
+| **Qwen4-35B-A3B mixed MoE** | **500–550+ tokens/s** with 8,192 tokens per step | **70–80 tokens/s** in the short-context live path |
 | **Qwen3.8-27B joint2 dense** | **300+ tokens/s** — recorded steps reached **312.46 tokens/s** with 3 × 512 tokens per step | **30+ tokens/s** sustained generation |
 
 The Qwen4 run uses resident experts with live training/inference handoff.
