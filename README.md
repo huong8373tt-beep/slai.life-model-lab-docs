@@ -2,7 +2,7 @@
 
 Slai Model Lab is a multi-track model-training, live-model-runtime, and experimentation system that accompanies [Slai Agent Runtime](https://github.com/huong8373tt-beep/slai.agent.runtime).
 
-It covers text, speech, image, video, multimodal, and homegrown-model work. The Lab includes low-VRAM full-parameter training, NF4 resident-training experiments, live QLoRA adaptation for fast short-term memory, long-running checkpoint and resume workflows, live model-runtime work, and candidate-model evaluation.
+The Lab covers text, speech, image, video, multimodal, and homegrown models. Its language-model work focuses on full-parameter supervised fine-tuning (SFT) under tight VRAM limits. The same resident model can pause training to answer a live request and then resume. Some profiles also train a shallow predictor alongside the main model. The Lab supports checkpointing, recovery, and candidate evaluation.
 
 This repository records experiments, engineering milestones, and research directions.
 
@@ -29,7 +29,7 @@ Model Lab studies how selected experience can support training workflows and can
 ```text
 real-world Runtime work
 → reviewable experience and selected material
-→ short-term adaptation or candidate training
+→ supervised fine-tuning on selected examples
 → evaluation and regression checks
 → validated capability for later Runtime work, or rollback
 ```
@@ -51,25 +51,15 @@ live Slai conversation, inference, and task execution
 
 Real work can provide experience, Slai can help organize and evaluate it, and training can improve candidate capability within versioned recovery boundaries.
 
-## Two learning paths
+## How the language models learn
 
-The Lab keeps fast adaptation separate from longer-term weight consolidation.
+**Full-parameter SFT** is the main training method. The current chat profiles compute the supervised loss only on the assistant’s replies, but update the model’s own weights throughout the language network. The exact scope depends on the model: Qwen4 keeps its external PLE lookup table read-only, and the Muse text profile freezes the vision modules.
 
-```text
-selected near-term feedback or behavior correction
-→ QLoRA adaptation
-→ evaluate
-→ keep or roll back
+**Shallow prediction** is an auxiliary task. In the Qwen4 and Qwen3.8 profiles, a small prediction head learns to anticipate the next token from early-layer activations sampled during SFT. Qwen4 also learns which experts to prefetch. Training the predictor does not automatically enable it during live replies.
 
-selected experience
-→ full-parameter candidate training
-→ evaluate and regression-check
-→ promote for later use or roll back
-```
+**NF4** lets the Lab keep selected weights in 4-bit form to reduce VRAM use. In the resident training profiles, those weights can still be updated directly.
 
-**Live QLoRA** provides a fast, short-term memory and adaptation path. Selected feedback can be applied through a small adapter and evaluated while the live Slai system continues to run.
-
-**NF4 resident** routes use train-time weight compression under constrained VRAM while retaining the main model parameters in the training path. They support longer-term weight internalization and use separate quality, regression, and stability checks before later use.
+**LoRA and QLoRA** are optional adapter-based alternatives on supported backends. The current training profiles for all three models listed below use SFT without adapters.
 
 ## Recorded experiment lines
 
@@ -110,7 +100,7 @@ Model Lab develops a longer lifecycle:
 
 ```text
 training → live use → real tasks → reviewed experience
-→ short-term adaptation or candidate training
+→ candidate training
 → evaluation → later use or rollback
 ```
 
