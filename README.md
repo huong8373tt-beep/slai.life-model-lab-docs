@@ -8,7 +8,7 @@ This repository records experiments, engineering milestones, and research direct
 
 ## Current context
 
-Slai Agent Runtime currently uses capable cloud-model APIs for most engineering work. Model Lab develops the longer-term path for training, operating, and evaluating personally deployed models as personal compute, hardware efficiency, and model accessibility continue to improve.
+Slai Agent Runtime currently uses capable cloud-model APIs for most engineering work. Model Lab focuses on a longer-term goal: helping people train, run, and evaluate models on their own hardware as local computing power increases, hardware efficiency improves, and models become more accessible.
 
 The longer-term aim is a complete personal loop: real work informs model improvement and evaluation, and validated capabilities return to later Runtime work.
 
@@ -86,7 +86,7 @@ selected experience
 
 ### Three-model regression snapshot
 
-Final regression measurements were taken on one RTX 4070 SUPER with 12 GB VRAM and 32 GB system memory. All three runs used the formal `lab.cmd` training entry point, the original training specifications, a short no-checkpoint run, the 300-second interaction-priority window, and the live inference / automatic-resume path.
+Final regression measurements were taken on one RTX 4070 SUPER with 12 GB VRAM and 32 GB system memory. All three tests used `lab.cmd`, Model Lab's standard training launcher, with the original training settings. These short runs kept the 300-second interaction-priority window, live inference, and automatic training resumption enabled, with checkpoint saving disabled.
 
 Training throughput is reported from steady completed updates. Decode throughput is measured from recorded model replies. "Hot request" is the throughput of an interaction request while the model is resident; TTFT is time to first token. All three runs completed without OOM.
 
