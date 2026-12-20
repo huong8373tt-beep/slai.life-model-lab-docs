@@ -87,19 +87,13 @@ selected experience
 
 Final regression measurements were taken on one RTX 4070 SUPER with 12 GB VRAM and 32 GB system memory. All three runs used the formal `lab.cmd` training entry point, the original training specifications, a short no-checkpoint run, the 300-second interaction-priority window, and the live inference / automatic-resume path.
 
-Training throughput is reported from steady completed updates. Decode throughput is measured from recorded model replies. "Hot request" is the throughput of an interaction request while the model is resident; TTFT is time to first token. The run completed without OOM and did not create new model archives.
+Training throughput is reported from steady completed updates. Decode throughput is measured from recorded model replies. "Hot request" is the throughput of an interaction request while the model is resident; TTFT is time to first token. All three runs completed without OOM.
 
 | Model | Train spec | Updates | Steady training | Stable decode | Hot request | TTFT | VRAM peak (allocated / reserved) | Live replies | Auto-resume |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Qwen4-35B-A3B mixed MoE** | 4 × 2,048 | 5 | **456.13 tok/s** | **77.80 tok/s** | 26.11 tok/s | 1.82 s | 8.75 / 10.26 GiB | 4/4 | ✅ |
 | **Qwen3.8-27B joint2 dense** | 3 × 512 | 9 | **280.92 tok/s** | **31.96 tok/s** | 23.24 tok/s | **0.90 s** | 10.79 / 10.98 GiB | 4/4 | ✅ |
 | **Muse 30B** | 1 × 256 | 12 | **96.96 tok/s** | **33.94 tok/s** | 29.09 tok/s | 2.06 s | 10.39 / 11.17 GiB | 4/4 | ✅ |
-
-| Model | Historical training median | Historical decode reference | OOM | New model archives |
-|---|---:|---:|---:|---:|
-| **Qwen4-35B-A3B mixed MoE** | 127.66 tok/s | 75.63 tok/s | None | 0 |
-| **Qwen3.8-27B joint2 dense** | 260.52 tok/s | 30.63 tok/s | None | 0 |
-| **Muse 30B** | 98.93 tok/s | 33.01 tok/s | None | 0 |
 
 The Qwen4 run uses resident experts for the live training/inference handoff. This regression snapshot is a short, controlled comparison rather than a claim about every workload or context length; longer contexts, checkpointing, memory pressure, and different request mixes can change throughput.
 
