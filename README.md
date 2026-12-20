@@ -76,6 +76,7 @@ selected experience
 - **Consumer-GPU experimentation:** local training and live model-runtime work on an RTX 4070 SUPER with 12 GB VRAM.
 - **BF16 full-parameter long runs:** Qwen3.5-4B BF16 full-parameter training beyond **20,000 steps**, with checkpoints and resume records.
 - **NF4 resident full-parameter experiments:** Qwen3.5-9B NF4 resident training (`seq512` / `batch4`), Qwen3-14B NF4 resident training (`seq1024`), and Qwen14B NF4 resident full-parameter continuation routes under constrained VRAM.
+- **Recent three-model live regression:** Qwen4-35B-A3B mixed MoE, Qwen3.8-27B joint2 dense, and Muse 30B, with formal training-entry validation, live replies, and automatic resume on the same consumer-GPU platform.
 - **Image-model runtime work:** FLUX.2-klein 9B NF4 resident inference with BF16 chunked transient compute, including 512×512 and 1024×1024 probes.
 - **Speech, vision, video, and multimodal work:** speech-training paths and data workflows; image, video, and multimodal experiment material and stress-test routes.
 - **Homegrown-model work:** smaller self-built models, code and corpus training, and experiments with model structures and training strategies.
