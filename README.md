@@ -127,6 +127,10 @@ The Lab investigates what individuals and small teams can train, run, recover, a
 
 As personal hardware, cost efficiency, and accessible models improve, personally deployed models can take on more capability alongside cloud APIs. The Runtime, experience, training, evaluation, and later use form one practical loop.
 
-## Collaboration
+## Open to joining a team
 
-We welcome conversations around AI and agent research, continual learning, model training and optimization, model-runtime systems, compute-efficient experimentation, and research infrastructure.
+I’m the independent developer behind Slai. **I’m looking for a full-time role on a team working on AI agents, agent runtimes, developer tools, or model training and inference on consumer hardware.** I’m also interested in embodied AI.
+
+I decide which questions to pursue and how to judge the results. Slai writes the code and runs the tests. Take the live interaction experiment above: getting a reply was only half the test. Did training continue afterward? We checked all 238 requests and found further training activity after every one.
+
+What’s your team working on? You can reach me at [wlyo@outlook.com](mailto:wlyo@outlook.com) or visit [my GitHub profile](https://github.com/huong8373tt-beep#open-to-joining-a-team). I also welcome research collaborations and technical partnerships, especially around continual learning, evaluation, and training with limited GPU memory.
