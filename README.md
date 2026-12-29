@@ -46,6 +46,7 @@ The Lab supports full-parameter supervised fine-tuning (SFT), adapter-based trai
 - **BF16 full-parameter long runs:** Qwen3.5-4B BF16 full-parameter training beyond **20,000 steps**, with checkpoints and resume records.
 - **Larger language models:** local training and continuation experiments with Qwen3.5-9B and Qwen3-14B under limited VRAM.
 - **Live interaction during training:** Qwen4-35B-A3B, Qwen3.8-27B, and Muse 30B on the same consumer GPU.
+- **[Cloud GPU tests](#cloud-gpu-tests):** training and text generation with a 95B model on two NVIDIA T4s and a 125B model on one AMD Radeon GPU.
 - **Image generation:** FLUX.2-klein 9B inference at 512 × 512 and 1024 × 1024.
 - **Speech and video:** speech training, text-to-video, image-to-video, and audiovisual generation.
 - **Embodied AI:** motion learning and interaction with a simulated robot.
@@ -81,6 +82,18 @@ In a separate Qwen4-35B-A3B experiment, we followed the same training sequence a
 | Completed live requests | 238 |
 
 Each of the 238 distinct requests ended normally with a non-empty reply. In every case, the same run recorded further training activity. This measures availability and continuity, not answer quality.
+
+### Cloud GPU tests
+
+On December 29, 2026, we trained two compressed text models and generated replies during short cloud runs. The models and workloads differed, so the speeds are not a head-to-head GPU comparison.
+
+| Cloud hardware | Model | Training updates | Training (input tok/s) | Decoding (tok/s) |
+|---|---|---:|---:|---:|
+| Kaggle · 2 × NVIDIA T4 | NemoChonk Nano 95B Preview | 2 | **30.82** | **17.76** |
+| AMD Radeon Cloud · 1 × 48 GB GPU | Qwen3.8-Flash-Next 125B | 7 | **283.26** | **11.76–12.23** |
+
+- **Dual T4:** On the same synthetic data, training throughput rose from 26.40 to 30.82 tok/s. All 3,072 tokens generated between updates matched the baseline.
+- **AMD:** Training resumed from a checkpoint and processed 229,376 tokens. In both evaluations, the model answered all eight short questions but matched none of the expected answers exactly.
 
 ## Video and audiovisual experiments
 
